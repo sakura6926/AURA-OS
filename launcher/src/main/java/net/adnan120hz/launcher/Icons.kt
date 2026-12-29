@@ -59,7 +59,7 @@ data class IconConfig(
     fun effectiveVariant(): IconVariant = when (variant) {
         IconVariant.LIGHT -> variant
         IconVariant.DARK -> IconVariant.DARK
-        IconVariant.CLEAR, IconVariant.TINTED ->
+        IconVariant.CLEAR, IconVariant.TINTED, IconVariant.SILVER ->
             if (style == IconStyle.IOS26) variant else IconVariant.LIGHT
     }
 }
@@ -73,7 +73,8 @@ enum class IconVariant(val label: String) {
     LIGHT("Terang"),
     DARK("Gelap"),
     CLEAR("Clear"),
-    TINTED("Tinted")
+    TINTED("Tinted"),
+    SILVER("Negro / plata")
 }
 
 /** iOS-style tint swatches for the TINTED variant. */
