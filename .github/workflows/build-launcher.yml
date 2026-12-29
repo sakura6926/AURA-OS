@@ -2,7 +2,7 @@ name: Build Launcher iOS
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'aura/**']
     paths:
       - 'launcher/**'
       - 'settings.gradle.kts'
