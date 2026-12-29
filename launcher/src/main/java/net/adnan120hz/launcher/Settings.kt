@@ -122,7 +122,7 @@ class LauncherStore(context: Context) {
     var iconVariant: IconVariant
         get() = runCatching {
             IconVariant.valueOf(
-                prefs.getString(KEY_ICON_VARIANT, IconVariant.LIGHT.name)!!
+                prefs.getString(KEY_ICON_VARIANT, IconVariant.SILVER.name)!!
             )
         }.getOrDefault(IconVariant.LIGHT)
         set(value) {
@@ -146,13 +146,13 @@ class LauncherStore(context: Context) {
         }
 
     var dockTintAlpha: Float
-        get() = prefs.getFloat(KEY_DOCK_TINT_ALPHA, 0.20f)
+        get() = prefs.getFloat(KEY_DOCK_TINT_ALPHA, 0.16f)
         set(value) {
             prefs.edit().putFloat(KEY_DOCK_TINT_ALPHA, value).apply()
         }
 
     var dockTintDark: Float
-        get() = prefs.getFloat(KEY_DOCK_TINT_DARK, 0f)
+        get() = prefs.getFloat(KEY_DOCK_TINT_DARK, 0.78f)
         set(value) {
             prefs.edit().putFloat(KEY_DOCK_TINT_DARK, value).apply()
         }
