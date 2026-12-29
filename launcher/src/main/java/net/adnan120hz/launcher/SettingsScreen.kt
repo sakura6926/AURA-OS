@@ -347,7 +347,7 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.height(8.dp))
                     }
                     Text(
-                        text = "Empat penampilan ikon iOS 26 persis seperti iPhone: Terang (warna penuh), Gelap (pack gelap), Clear (kaca bening mono), Tinted (satu warna tint pilihanmu). Berlaku untuk ikon pack gambar ulang DAN ikon aplikasi asli; ikon custom dari gambarmu tetap berwarna penuh. \"Ikuti sistem\" di bawah tetap mengatur varian gelap otomatis untuk mode Terang.",
+                        text = "Penampilan ikon iOS 26: Terang (warna penuh), Gelap (pack gelap), Clear (kaca bening mono), Tinted (un solo color) y Negro / plata (placa carbón con símbolos plateados). Berlaku untuk ikon pack gambar ulang DAN ikon aplikasi asli; ikon custom dari gambarmu tetap berwarna penuh. \"Ikuti sistem\" di bawah tetap mengatur varian gelap otomatis untuk mode Terang.",
                         fontSize = 12.sp,
                         color = Color(0xFF6E6E73)
                     )
