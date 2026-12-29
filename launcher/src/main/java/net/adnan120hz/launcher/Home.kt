@@ -1081,8 +1081,8 @@ fun HomeScreen(
             },
             onResetDockGlass = {
                 dockBlurDp = -1f; store.dockBlurDp = -1f
-                dockTintAlpha = 0.20f; store.dockTintAlpha = 0.20f
-                dockTintDark = 0f; store.dockTintDark = 0f
+                dockTintAlpha = 0.16f; store.dockTintAlpha = 0.16f
+                dockTintDark = 0.78f; store.dockTintDark = 0.78f
             },
             onGlassChange = { glassEnabled = it; store.glassEnabled = it },
             onTierChange = { perfTier = it; store.perfTier = it },
