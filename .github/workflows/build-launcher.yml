@@ -1,4 +1,5 @@
 name: Build Launcher iOS
+# AURA build trigger: verify the customized launcher on push.
 
 on:
   push:
