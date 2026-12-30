@@ -464,7 +464,7 @@ fun AppIconCell(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = app.label,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             color = Color.White,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -498,15 +498,18 @@ private fun AppPage(
         // the actual device width/height so small and large phones both
         // stay neat instead of one fixed layout stretched everywhere.
         val widthDp = maxWidth
+        // A slightly larger, calmer four-column layout closer to the
+        // reference home screens. Keep a compact fallback for narrow /
+        // short devices so the fifth row remains reachable.
         val iconSize = when {
             widthDp < 340.dp -> 50.dp
-            widthDp > 430.dp -> 64.dp
-            else -> 58.dp
+            widthDp > 430.dp -> 66.dp
+            else -> 62.dp
         }
         val rowSpacing = when {
-            maxHeight < 560.dp -> 10.dp
-            maxHeight > 760.dp -> 20.dp
-            else -> 18.dp
+            maxHeight < 560.dp -> 8.dp
+            maxHeight > 760.dp -> 15.dp
+            else -> 13.dp
         }
         // Empty-area long press opens launcher settings; icon cells
         // consume their own long presses (icon context menu). In jiggle
@@ -524,7 +527,7 @@ private fun AppPage(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 16.dp, end = 16.dp, top = 48.dp, bottom = 8.dp),
+                .padding(start = 14.dp, end = 14.dp, top = 42.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(rowSpacing)
         ) {
             pageApps.chunked(4).forEach { rowApps ->
@@ -643,11 +646,11 @@ private fun GlassDock(
     onEmptySlotClick: () -> Unit
 ) {
     val context = LocalContext.current
-    val shape = RoundedCornerShape(30.dp)
+    val shape = RoundedCornerShape(28.dp)
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         GlassBackground(
             shape = shape,
@@ -663,7 +666,7 @@ private fun GlassDock(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -672,7 +675,7 @@ private fun GlassDock(
                     var rect by remember(entry.packageName) { mutableStateOf<Rect?>(null) }
                     AppIconImage(
                         app = entry,
-                        sizeDp = 58.dp,
+                        sizeDp = 56.dp,
                         cfg = cfg,
                         modifier = Modifier
                             .clip(RoundedCornerShape(14.dp))
@@ -684,7 +687,7 @@ private fun GlassDock(
                 } else {
                     Box(
                         modifier = Modifier
-                            .size(58.dp)
+                            .size(56.dp)
                             .clip(RoundedCornerShape(14.dp))
                             .background(Color.White.copy(alpha = 0.18f))
                             .clickable { onEmptySlotClick() },
