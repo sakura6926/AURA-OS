@@ -302,7 +302,7 @@ fun AppIconImage(
                         IconVariant.TINTED ->
                             androidx.compose.ui.graphics.ColorFilter.tint(
                                 Color(cfg.tintArgb),
-                                androidx.compose.ui.graphics.BlendMode.SrcIn
+                                androidx.compose.ui.graphics.BlendMode.Modulate
                             )
                         else -> null
                     }
