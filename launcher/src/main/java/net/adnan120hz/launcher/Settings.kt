@@ -13,9 +13,9 @@ enum class IconStyle(val label: String) {
 /** Performance tier. Drives the glass blur radius (cheaper = smoother on
  *  weak GPUs) and whether icon drop shadows are drawn. */
 enum class PerfTier(val label: String, val blurRadiusDp: Float) {
-    ENTRY("Entry", 10f),
-    MID("Mid", 24f),
-    FLAGSHIP("Flagship", 40f)
+    ENTRY("Entry", 4f),
+    MID("Mid", 10f),
+    FLAGSHIP("Flagship", 18f)
 }
 
 /** Control Center visual style. Liquid Glass (iOS 26) needs the global
@@ -58,7 +58,7 @@ class LauncherStore(context: Context) {
 
     var perfTier: PerfTier
         get() = runCatching {
-            PerfTier.valueOf(prefs.getString(KEY_PERF_TIER, PerfTier.MID.name)!!)
+            PerfTier.valueOf(prefs.getString(KEY_PERF_TIER, PerfTier.ENTRY.name)!!)
         }.getOrDefault(PerfTier.MID)
         set(value) {
             prefs.edit().putString(KEY_PERF_TIER, value.name).apply()
@@ -353,9 +353,9 @@ fun effectiveIconStyle(store: LauncherStore): IconStyle =
  *  tuning can refine the glass look but never make an Entry-tier
  *  device render flagship-cost blur. */
 fun blurCapDp(tier: PerfTier): Float = when (tier) {
-    PerfTier.ENTRY -> 16f
-    PerfTier.MID -> 44f
-    PerfTier.FLAGSHIP -> 64f
+    PerfTier.ENTRY -> 6f
+    PerfTier.MID -> 14f
+    PerfTier.FLAGSHIP -> 24f
 }
 
 /** Blur radius of the progressive home wash while an app flies open
@@ -364,7 +364,7 @@ fun blurCapDp(tier: PerfTier): Float = when (tier) {
  *  same per-tier cap as the dock glass: Entry devices never pay for a
  *  flagship-size blur kernel during the transition. */
 fun launchBlurRadiusDp(tier: PerfTier): Float = when (tier) {
-    PerfTier.ENTRY -> 8f
-    PerfTier.MID -> 22f
-    PerfTier.FLAGSHIP -> 40f
+    PerfTier.ENTRY -> 0f
+    PerfTier.MID -> 8f
+    PerfTier.FLAGSHIP -> 16f
 }.coerceAtMost(blurCapDp(tier))
