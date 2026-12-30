@@ -43,7 +43,7 @@ fun PackIcon(
 ) {
     Canvas(modifier) {
         val s = size.minDimension
-        val mono = variant == IconVariant.CLEAR || variant == IconVariant.TINTED
+        val mono = variant == IconVariant.CLEAR || variant == IconVariant.TINTED || variant == IconVariant.SILVER
         val tintColor = Color(tintArgb)
         // iOS semantic glyphs stay readable in every variant: the
         // calendar keeps its real weekday+date and the clock its real
@@ -63,6 +63,16 @@ fun PackIcon(
                 )
                 drawGlyphVariant(kind, style, glyphDark, s,
                     monoColor = Color.White)
+            }
+            variant == IconVariant.SILVER -> {
+                // Dark monochrome glass: charcoal plate and a cool silver glyph.
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        listOf(Color(0xFF292A2D), Color(0xFF08090B))
+                    )
+                )
+                drawGlyphVariant(kind, style, glyphDark, s,
+                    monoColor = Color(0xFFE5E7EB))
             }
             variant == IconVariant.TINTED -> {
                 drawRect(

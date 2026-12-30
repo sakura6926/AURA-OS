@@ -92,6 +92,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
 import kotlin.math.absoluteValue
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 private const val APPS_PER_PAGE = 20 // 4 columns x 5 rows, iOS-style
@@ -101,7 +102,7 @@ fun WallpaperBackground(modifier: Modifier = Modifier) {
     Box(
         modifier.background(
             Brush.verticalGradient(
-                listOf(Color(0xFF8EC5FC), Color(0xFFE0C3FC))
+                listOf(Color(0xFF17191D), Color(0xFF090A0C))
             )
         )
     )
@@ -273,7 +274,7 @@ fun AppIconImage(
                 Image(
                     bitmap = customBitmap.asImageBitmap(),
                     contentDescription = app.label,
-                    modifier = Modifier.matchParentSize()
+                    modifier = Modifier.matchParentSize(),
                 )
             }
             kind != null -> {
@@ -301,7 +302,7 @@ fun AppIconImage(
                         IconVariant.TINTED ->
                             androidx.compose.ui.graphics.ColorFilter.tint(
                                 Color(cfg.tintArgb),
-                                androidx.compose.ui.graphics.BlendMode.SrcIn
+                                androidx.compose.ui.graphics.BlendMode.Modulate
                             )
                         else -> null
                     }
@@ -464,7 +465,7 @@ fun AppIconCell(
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = app.label,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             color = Color.White,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -498,15 +499,18 @@ private fun AppPage(
         // the actual device width/height so small and large phones both
         // stay neat instead of one fixed layout stretched everywhere.
         val widthDp = maxWidth
+        // A slightly larger, calmer four-column layout closer to the
+        // reference home screens. Keep a compact fallback for narrow /
+        // short devices so the fifth row remains reachable.
         val iconSize = when {
             widthDp < 340.dp -> 50.dp
-            widthDp > 430.dp -> 64.dp
-            else -> 58.dp
+            widthDp > 430.dp -> 66.dp
+            else -> 62.dp
         }
         val rowSpacing = when {
-            maxHeight < 560.dp -> 10.dp
-            maxHeight > 760.dp -> 20.dp
-            else -> 18.dp
+            maxHeight < 560.dp -> 8.dp
+            maxHeight > 760.dp -> 15.dp
+            else -> 13.dp
         }
         // Empty-area long press opens launcher settings; icon cells
         // consume their own long presses (icon context menu). In jiggle
@@ -524,7 +528,7 @@ private fun AppPage(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(start = 16.dp, end = 16.dp, top = 48.dp, bottom = 8.dp),
+                .padding(start = 14.dp, end = 14.dp, top = 42.dp, bottom = 8.dp),
             verticalArrangement = Arrangement.spacedBy(rowSpacing)
         ) {
             pageApps.chunked(4).forEach { rowApps ->
@@ -643,11 +647,11 @@ private fun GlassDock(
     onEmptySlotClick: () -> Unit
 ) {
     val context = LocalContext.current
-    val shape = RoundedCornerShape(30.dp)
+    val shape = RoundedCornerShape(28.dp)
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         GlassBackground(
             shape = shape,
@@ -663,7 +667,7 @@ private fun GlassDock(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+                .padding(horizontal = 16.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -672,7 +676,7 @@ private fun GlassDock(
                     var rect by remember(entry.packageName) { mutableStateOf<Rect?>(null) }
                     AppIconImage(
                         app = entry,
-                        sizeDp = 58.dp,
+                        sizeDp = 56.dp,
                         cfg = cfg,
                         modifier = Modifier
                             .clip(RoundedCornerShape(14.dp))
@@ -684,7 +688,7 @@ private fun GlassDock(
                 } else {
                     Box(
                         modifier = Modifier
-                            .size(58.dp)
+                            .size(56.dp)
                             .clip(RoundedCornerShape(14.dp))
                             .background(Color.White.copy(alpha = 0.18f))
                             .clickable { onEmptySlotClick() },
@@ -699,6 +703,41 @@ private fun GlassDock(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun HomeClockHeader() {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(30_000L)
+        }
+    }
+    val time = android.text.format.DateFormat.format("HH:mm", now).toString()
+    val date = android.text.format.DateFormat.format("EEEE, d MMMM", now).toString()
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 25.dp, end = 25.dp, top = 12.dp, bottom = 5.dp),
+        horizontalAlignment = Alignment.Start
+    ) {
+        Text(
+            text = time,
+            color = Color.White,
+            fontSize = 30.sp,
+            fontWeight = FontWeight.SemiBold,
+            style = TextStyle(
+                shadow = Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 2f), 4f)
+            )
+        )
+        Text(
+            text = date,
+            color = Color.White.copy(alpha = 0.78f),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium
+        )
     }
 }
 
@@ -1081,8 +1120,8 @@ fun HomeScreen(
             },
             onResetDockGlass = {
                 dockBlurDp = -1f; store.dockBlurDp = -1f
-                dockTintAlpha = 0.20f; store.dockTintAlpha = 0.20f
-                dockTintDark = 0f; store.dockTintDark = 0f
+                dockTintAlpha = 0.16f; store.dockTintAlpha = 0.16f
+                dockTintDark = 0.78f; store.dockTintDark = 0.78f
             },
             onGlassChange = { glassEnabled = it; store.glassEnabled = it },
             onTierChange = { perfTier = it; store.perfTier = it },
@@ -1236,6 +1275,7 @@ fun HomeScreen(
         ) {
         WallpaperBackground(Modifier.fillMaxSize())
         Column(modifier = Modifier.fillMaxSize()) {
+            HomeClockHeader()
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier
