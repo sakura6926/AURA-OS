@@ -92,6 +92,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
 import kotlin.math.absoluteValue
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 private const val APPS_PER_PAGE = 20 // 4 columns x 5 rows, iOS-style
@@ -706,6 +707,41 @@ private fun GlassDock(
 }
 
 @Composable
+private fun HomeClockHeader() {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(30_000L)
+        }
+    }
+    val time = android.text.format.DateFormat.format("HH:mm", now).toString()
+    val date = android.text.format.DateFormat.format("EEEE, d MMMM", now).toString()
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 25.dp, end = 25.dp, top = 12.dp, bottom = 5.dp),
+        horizontalAlignment = Alignment.Start
+    ) {
+        Text(
+            text = time,
+            color = Color.White,
+            fontSize = 30.sp,
+            fontWeight = FontWeight.SemiBold,
+            style = TextStyle(
+                shadow = Shadow(Color.Black.copy(alpha = 0.35f), Offset(0f, 2f), 4f)
+            )
+        )
+        Text(
+            text = date,
+            color = Color.White.copy(alpha = 0.78f),
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Medium
+        )
+    }
+}
+
+@Composable
 fun HomeScreen(
     dynamicIslandUnlocked: Boolean,
     onDynamicIslandUnlock: () -> Unit
@@ -1239,6 +1275,7 @@ fun HomeScreen(
         ) {
         WallpaperBackground(Modifier.fillMaxSize())
         Column(modifier = Modifier.fillMaxSize()) {
+            HomeClockHeader()
             HorizontalPager(
                 state = pagerState,
                 modifier = Modifier
