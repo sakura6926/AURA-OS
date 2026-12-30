@@ -624,13 +624,13 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.height(20.dp))
 
                     SettingsCard(glassEnabled) {
-                    SectionTitle("Pembaruan Aplikasi")
+                    SectionTitle("Actualizaciones")
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Cek versi terbaru otomatis",
+                            text = "Buscar actualizaciones automáticamente",
                             fontSize = 15.sp,
                             color = Color.Black,
                             modifier = Modifier.weight(1f)
@@ -641,15 +641,15 @@ fun SettingsScreen(
                         )
                     }
                     Text(
-                        text = "Paling sering sekali sehari saat launcher dibuka, diam-diam ngecek rilis terbaru di GitHub. Kalau ada versi lebih baru, muncul baner + titik penanda di Pengaturan ini. Tanpa iklan, tanpa pelacakan.",
+                        text = "El launcher comprueba si hay una versión nueva en GitHub, como máximo una vez al día. Si existe, aparecerá un aviso aquí. Sin anuncios ni seguimiento.",
                         fontSize = 12.sp,
                         color = Color(0xFF6E6E73)
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Versi terpasang: $appVersion" +
+                        text = "Versión instalada: $appVersion" +
                             if (updateVersion != null)
-                                " — versi $updateVersion sudah tersedia di atas"
+                                " — la versión $updateVersion está disponible arriba"
                             else "",
                         fontSize = 13.sp,
                         color = Color.Black
@@ -657,25 +657,25 @@ fun SettingsScreen(
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
                         text = if (lastUpdateCheckMs > 0L)
-                            "Terakhir dicek: " + java.text.SimpleDateFormat(
+                            "Última comprobación: " + java.text.SimpleDateFormat(
                                 "dd MMM yyyy, HH:mm",
                                 java.util.Locale.getDefault()
                             ).format(java.util.Date(lastUpdateCheckMs))
                         else
-                            "Terakhir dicek: belum pernah",
+                            "Última comprobación: nunca",
                         fontSize = 12.sp,
                         color = Color(0xFF6E6E73)
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     OutlinedButton(onClick = { onCheckUpdatesNow() }) {
-                        Text("Cek sekarang")
+                        Text("Comprobar ahora")
                     }
                     }
                 }
                 item {
                     Spacer(modifier = Modifier.height(12.dp))
                     OutlinedButton(onClick = { onResetDock() }) {
-                        Text("Reset Dock ke Default")
+                        Text("Restablecer el Dock")
                     }
                     Spacer(modifier = Modifier.height(24.dp))
                     Text(
@@ -771,7 +771,7 @@ private fun LockSettingsBlock(
     }
     val bioAvailable = remember(tick) { biometricAvailable(context) }
 
-    SectionTitle("Layar Kunci iOS")
+    SectionTitle("Pantalla de bloqueo iOS")
     Text(
         text = "Batas jujur Android: aplikasi pihak ketiga TIDAK bisa " +
             "mengganti lockscreen sistem. Layar ini adalah LAPISAN " +
@@ -788,7 +788,7 @@ private fun LockSettingsBlock(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "Aktifkan layar kunci iOS",
+            text = "Activar pantalla de bloqueo iOS",
             fontSize = 15.sp,
             color = Color.Black,
             modifier = Modifier.weight(1f)
@@ -817,16 +817,16 @@ private fun LockSettingsBlock(
                 )
                 tick++
             }) {
-                Text("Izinkan overlay")
+                Text("Permitir superposición")
             }
             Spacer(modifier = Modifier.padding(horizontal = 6.dp))
         }
         OutlinedButton(onClick = { onLockNow() }) {
-            Text("Kunci sekarang")
+            Text("Bloquear ahora")
         }
         Spacer(modifier = Modifier.padding(horizontal = 6.dp))
         OutlinedButton(onClick = { tick++ }) {
-            Text("Segarkan status")
+            Text("Actualizar estado")
         }
     }
     Text(
@@ -853,7 +853,7 @@ private fun LockSettingsBlock(
             )
             tick++
         }) {
-            Text("Izinkan akses notifikasi")
+            Text("Permitir acceso a notificaciones")
         }
     }
     Spacer(modifier = Modifier.height(16.dp))
@@ -868,7 +868,7 @@ private fun LockSettingsBlock(
     Spacer(modifier = Modifier.height(16.dp))
 
     SliderRow(
-        label = "Ukuran jam",
+        label = "Tamaño del reloj",
         valueText = "${(lockPrefs.clockScale * 100).toInt()}%",
         value = lockPrefs.clockScale,
         valueRange = 0.7f..1.4f,
@@ -897,7 +897,7 @@ private fun LockSettingsBlock(
     Spacer(modifier = Modifier.height(8.dp))
 
     Text(
-        text = "Warna jam",
+        text = "Color del reloj",
         fontSize = 14.sp,
         color = Color.Black
     )
@@ -911,7 +911,7 @@ private fun LockSettingsBlock(
     Spacer(modifier = Modifier.height(8.dp))
 
     SliderRow(
-        label = "Ketebalan font jam",
+        label = "Grosor del reloj",
         valueText = "${lockPrefs.clockWeight}",
         value = lockPrefs.clockWeight.toFloat(),
         valueRange = 200f..900f,
@@ -957,7 +957,7 @@ private fun LockSettingsBlock(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "Buka dengan sidik jari/wajah",
+            text = "Desbloquear con huella o rostro",
             fontSize = 14.sp,
             color = Color.Black,
             modifier = Modifier.weight(1f)
@@ -987,13 +987,13 @@ private fun LockColorEditor(
     onColorChange: (Int) -> Unit
 ) {
     val swatches = listOf(
-        "Putih" to 0xFFFFFFFF.toInt(),
-        "Hitam" to 0xFF111111.toInt(),
-        "Kuning" to 0xFFFFD60A.toInt(),
-        "Biru" to 0xFF0A84FF.toInt(),
-        "Hijau" to 0xFF30D158.toInt(),
-        "Pink" to 0xFFFF6482.toInt(),
-        "Ungu" to 0xFFBF5AF2.toInt()
+        "Blanco" to 0xFFFFFFFF.toInt(),
+        "Negro" to 0xFF111111.toInt(),
+        "Amarillo" to 0xFFFFD60A.toInt(),
+        "Azul" to 0xFF0A84FF.toInt(),
+        "Verde" to 0xFF30D158.toInt(),
+        "Rosa" to 0xFFFF6482.toInt(),
+        "Morado" to 0xFFBF5AF2.toInt()
     )
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -1044,7 +1044,7 @@ private fun LockColorEditor(
         onValueChange = { hue = it; applyHsv() }
     )
     SliderRow(
-        label = "Saturasi",
+        label = "Saturación",
         valueText = "${(sat * 100).toInt()}%",
         value = sat,
         valueRange = 0f..1f,
@@ -1052,7 +1052,7 @@ private fun LockColorEditor(
         onValueChange = { sat = it; applyHsv() }
     )
     SliderRow(
-        label = "Terang",
+        label = "Brillo",
         valueText = "${(value * 100).toInt()}%",
         value = value,
         valueRange = 0f..1f,
