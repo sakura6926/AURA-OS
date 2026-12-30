@@ -270,10 +270,27 @@ fun AppIconImage(
     ) {
         when {
             customBitmap != null -> {
+                if (cfg.effectiveVariant() == IconVariant.SILVER) {
+                    Box(
+                        Modifier
+                            .matchParentSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(Color(0xFF292A2D), Color(0xFF08090B))
+                                )
+                            )
+                    )
+                }
                 Image(
                     bitmap = customBitmap.asImageBitmap(),
                     contentDescription = app.label,
-                    modifier = Modifier.matchParentSize()
+                    modifier = Modifier.matchParentSize(),
+                    colorFilter = if (cfg.effectiveVariant() == IconVariant.SILVER) {
+                        androidx.compose.ui.graphics.ColorFilter.tint(
+                            Color(0xFFE5E7EB),
+                            androidx.compose.ui.graphics.BlendMode.SrcIn
+                        )
+                    } else null
                 )
             }
             kind != null -> {
@@ -292,6 +309,17 @@ fun AppIconImage(
                     // CLEAR reads as a light monochrome glyph, TINTED
                     // re-inks the bitmap in the user's tint. Full colour
                     // stays for LIGHT/DARK (the normal iOS default).
+                    if (cfg.effectiveVariant() == IconVariant.SILVER) {
+                        Box(
+                            Modifier
+                                .matchParentSize()
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(Color(0xFF292A2D), Color(0xFF08090B))
+                                    )
+                                )
+                        )
+                    }
                     val cf = when (cfg.effectiveVariant()) {
                         IconVariant.CLEAR ->
                             androidx.compose.ui.graphics.ColorFilter.tint(
@@ -301,6 +329,11 @@ fun AppIconImage(
                         IconVariant.TINTED ->
                             androidx.compose.ui.graphics.ColorFilter.tint(
                                 Color(cfg.tintArgb),
+                                androidx.compose.ui.graphics.BlendMode.SrcIn
+                            )
+                        IconVariant.SILVER ->
+                            androidx.compose.ui.graphics.ColorFilter.tint(
+                                Color(0xFFE5E7EB),
                                 androidx.compose.ui.graphics.BlendMode.SrcIn
                             )
                         else -> null
