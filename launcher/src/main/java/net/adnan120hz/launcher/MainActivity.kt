@@ -256,7 +256,7 @@ private fun PermissionsIntroStep(onDone: () -> Unit) {
             .verticalScroll(rememberScrollState())
     ) {
         Text(
-            "Izin yang dipakai",
+            "Permisos necesarios",
             fontSize = 24.sp,
             color = Color.White,
             textAlign = TextAlign.Center,
@@ -264,7 +264,7 @@ private fun PermissionsIntroStep(onDone: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            "Sebentar saja — biar Dynamic Island, layar kunci, dan Control Center bisa jalan. Semua bisa diatur ulang kapan pun di Pengaturan.",
+            "Solo un momento: estos permisos permiten usar Dynamic Island, la pantalla de bloqueo y el Centro de control. Puedes cambiarlos después en Ajustes.",
             fontSize = 13.sp,
             color = Color.White.copy(alpha = 0.9f),
             textAlign = TextAlign.Center,
@@ -273,8 +273,8 @@ private fun PermissionsIntroStep(onDone: () -> Unit) {
         Spacer(modifier = Modifier.height(16.dp))
 
         PermissionIntroRow(
-            title = "Tampil di atas aplikasi lain",
-            description = "Buat Dynamic Island & layar kunci bergaya iOS.",
+            title = "Mostrar sobre otras aplicaciones",
+            description = "Permite mostrar Dynamic Island y la pantalla de bloqueo estilo iOS.",
             granted = overlayGranted,
             onManage = {
                 context.startActivity(
@@ -288,8 +288,8 @@ private fun PermissionsIntroStep(onDone: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(10.dp))
         PermissionIntroRow(
-            title = "Akses notifikasi",
-            description = "Biar layar kunci & Island menampilkan notifikasi dan lagu yang diputar.",
+            title = "Acceso a notificaciones",
+            description = "Permite mostrar notificaciones y la música que se está reproduciendo.",
             granted = notifAccessGranted,
             onManage = {
                 context.startActivity(
@@ -301,8 +301,8 @@ private fun PermissionsIntroStep(onDone: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(10.dp))
         PermissionIntroRow(
-            title = "Ubah pengaturan sistem",
-            description = "Buat slider kecerahan di Control Center.",
+            title = "Modificar ajustes del sistema",
+            description = "Permite controlar el brillo desde el Centro de control.",
             granted = writeSettingsGranted,
             onManage = {
                 context.startActivity(
@@ -317,8 +317,8 @@ private fun PermissionsIntroStep(onDone: () -> Unit) {
         if (postNotifNeeded) {
             Spacer(modifier = Modifier.height(10.dp))
             PermissionIntroRow(
-                title = "Notifikasi aplikasi",
-                description = "Biar launcher bisa memberi tahu saat ada versi baru.",
+                title = "Notificaciones de la aplicación",
+                description = "Permite avisarte cuando haya una nueva versión del launcher.",
                 granted = postNotifGranted,
                 onManage = {
                     postNotifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
@@ -328,11 +328,11 @@ private fun PermissionsIntroStep(onDone: () -> Unit) {
 
         Spacer(modifier = Modifier.height(16.dp))
         OutlinedButton(onClick = { tick++ }) {
-            Text("Segarkan status", color = Color.White)
+            Text("Actualizar estado", color = Color.White)
         }
         Spacer(modifier = Modifier.height(10.dp))
         Button(onClick = onDone) {
-            Text("Selesai — mulai pakai launcher")
+            Text("Terminar — empezar a usar el launcher")
         }
     }
 }
@@ -365,14 +365,14 @@ private fun PermissionIntroRow(
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
-            text = if (granted) "Status: sudah aktif ✓" else "Status: belum aktif",
+            text = if (granted) "Estado: activado ✓" else "Estado: no activado",
             fontSize = 12.sp,
             color = if (granted) Color(0xFF1E7D32) else Color(0xFF8A6D00)
         )
         if (!granted) {
             Spacer(modifier = Modifier.height(8.dp))
             OutlinedButton(onClick = onManage) {
-                Text("Atur izin ini")
+                Text("Configurar permiso")
             }
         }
     }
