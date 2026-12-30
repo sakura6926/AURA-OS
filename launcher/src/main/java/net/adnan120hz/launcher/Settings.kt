@@ -124,7 +124,7 @@ class LauncherStore(context: Context) {
             IconVariant.valueOf(
                 prefs.getString(KEY_ICON_VARIANT, IconVariant.SILVER.name)!!
             )
-        }.getOrDefault(IconVariant.LIGHT)
+        }.getOrDefault(IconVariant.SILVER)
         set(value) {
             prefs.edit().putString(KEY_ICON_VARIANT, value.name).apply()
         }
